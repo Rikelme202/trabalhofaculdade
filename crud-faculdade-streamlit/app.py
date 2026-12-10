@@ -1,3 +1,10 @@
+import json
+import os
+from datetime import date
+
+import streamlit as st
+
+
 """
 Sistema de Cadastro de Alunos de uma Faculdade (CRUD) - versão Streamlit
 ------------------------------------------------------------------------
@@ -18,29 +25,24 @@ Estrutura dos dados (dicionário principal):
     }
 }
 A chave é a MATRÍCULA (texto) e o valor é outro dicionário com os dados do aluno.
-"""
+""" ###>>>>> aqui o modelo do json
 
-import json
-import os
-from datetime import date
-
-import streamlit as st
 
 ARQUIVO = "alunos.json"
 
-# Lista de cursos oferecidos (aparece numa caixa de seleção)
+# Lista de cursos oferecidos 
 CURSOS = [
     "Análise e Desenvolvimento de Sistemas",
     "Tecnologia em Inteligência Artificial",
     "Administração",
     "Enfermagem",
     "Direito",
+    "Banco de dados",
 ]
 
 
-# ---------------------------------------------------------------
-# ARQUIVOS: carregar e salvar
-# ---------------------------------------------------------------
+
+# Aqui vai carregar e salvar os dados
 def carregar_dados():
     """Lê o arquivo JSON e devolve um dicionário. Se não existir, devolve vazio."""
     if os.path.exists(ARQUIVO):
@@ -58,9 +60,7 @@ def salvar_dados(alunos):
         json.dump(alunos, arq, ensure_ascii=False, indent=4)
 
 
-# ---------------------------------------------------------------
-# FUNÇÕES AUXILIARES
-# ---------------------------------------------------------------
+#funções auxiliares, criada como objetivo de auxiliar as demais
 def email_valido(email):
     """Verificação simples: precisa ter @ e um ponto depois do @."""
     return "@" in email and "." in email.split("@")[-1] and " " not in email
@@ -113,7 +113,7 @@ def gerar_matricula(alunos):
 
 def avisar_e_recarregar(texto):
     """Guarda uma mensagem de sucesso e recarrega a página para atualizar os dados."""
-    st.session_state["mensagem"] = texto  # session_state guarda dados entre recarregamentos
+    st.session_state["mensagem"] = texto  # via guarda o dado entre os carregamentos
     st.rerun()
 
 
@@ -141,9 +141,8 @@ def rotulo_aluno(alunos, matricula):
     return f"{matricula} - {alunos[matricula]['nome']}"
 
 
-# ---------------------------------------------------------------
-# CRUD (uma função para cada página)
-# ---------------------------------------------------------------
+# 
+# uma função para cada pagina
 def pagina_cadastrar(alunos):
     """CREATE: matricula um novo aluno."""
     st.subheader("➕ Cadastrar aluno")
@@ -213,7 +212,7 @@ def pagina_atualizar(alunos):
     aluno = alunos[matricula]
     indice_curso = CURSOS.index(aluno["curso"]) if aluno["curso"] in CURSOS else 0
 
-    # A chave (key) inclui a matrícula para os campos mudarem quando troca de aluno
+    # chaves (keys)
     with st.form(f"form_atualizar_{matricula}"):
         nome = st.text_input("Nome completo", value=aluno["nome"], key=f"nome_{matricula}")
         curso = st.selectbox("Curso", CURSOS, index=indice_curso, key=f"curso_{matricula}")
@@ -281,9 +280,7 @@ def pagina_relatorio(alunos):
         st.write(f"**{curso}:** {quantidade} aluno(s)")
 
 
-# ---------------------------------------------------------------
-# PROGRAMA PRINCIPAL
-# ---------------------------------------------------------------
+#progama principal!!!!
 def main():
     st.set_page_config(page_title="Cadastro da Faculdade", page_icon="🎓")
     st.title("🎓 Cadastro de Alunos da Faculdade")
