@@ -1,8 +1,4 @@
-import json
-import os
-from datetime import date
 
-import streamlit as st
 
 
 """
@@ -26,7 +22,11 @@ Estrutura dos dados (dicionário principal):
 }
 A chave é a MATRÍCULA (texto) e o valor é outro dicionário com os dados do aluno.
 """ ###>>>>> aqui o modelo do json
+import json
+import os
+from datetime import date
 
+import streamlit as st
 
 ARQUIVO = "alunos.json"
 
